@@ -1,0 +1,41 @@
+
+Running 1 test using 1 worker
+
+[1A[2K[1/1] tests\BpMobile.spec.js:3:1 › Bp Mobile
+[1A[2K  1) tests\BpMobile.spec.js:3:1 › Bp Mobile ────────────────────────────────────────────────────────
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m([22m[2m)[22m failed
+
+    Locator:  getByText('Login to your account')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 5000ms[22m
+    [2m  - waiting for getByText('Login to your account')[22m
+    [2m    5 × locator resolved to <h1 class="_textContainer">Login to your account</h1>[22m
+    [2m      - unexpected value "hidden"[22m
+
+
+      3 | test("Bp Mobile", async ({ page }) => {
+      4 |     await page.goto("https://dev.leadzump.ai/leadzump/FIN/page/bpSignIn");
+    > 5 |     await expect(page.getByText("Login to your account")).toBeVisible();
+        |                                                           ^
+      6 |     await page.locator('[name="t_43mJstxiXV4DD5b7sonPpS"]').fill("87678 87889");
+      7 |     await page.locator('[class="comp compButton button _text _primary  "]').first().click({ force: true });
+      8 |     await page.getByTitle("Get OTP").click();
+        at C:\Users\Nagendra\Playwright_Automation\tests\BpMobile.spec.js:5:59
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\BpMobile-Bp-Mobile\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\BpMobile-Bp-Mobile\error-context.md
+
+
+[1A[2K  1 failed
+    tests\BpMobile.spec.js:3:1 › Bp Mobile ─────────────────────────────────────────────────────────
+
+[36m  Serving HTML report at http://localhost:55200. Press Ctrl+C to quit.[39m
+^C^C
